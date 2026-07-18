@@ -1,14 +1,15 @@
 import os
+from pathlib import Path
 from groq import Groq
 from dotenv import load_dotenv
 
-# Load .env file
-load_dotenv()
+# Explicitly load .env from the project root
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
-
 
 def get_ai_response(user_message):
 
